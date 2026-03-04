@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<info> 
+    <id>files_readmemd</id>
+    <name>README.md</name>
+    <summary>Show README.md and HEADER.md gitlab style on your NextCloud !</summary>
+    <description><![CDATA[Show README.md & HEADER.md gitlab style on your NextCloud !
+With this app you can add a header and a footer to your nextcloud directories.
+This can be use to explain the goal of a directory, describe the content of a folder ...
+It show README.md in the way gitlab does.]]></description>
+    <version>3.0.3</version>
+    <licence>agpl</licence>
+    <author mail="matthieu.lecorre@univ-nantes.fr" homepage="https://www.univ-nantes.fr">Matthieu Le Corre</author>
+    <namespace>ReadmeMD</namespace>
+    <types>
+	<filesystem/>
+    </types>
+    <category>office</category>
+    <website>https://github.com/mamatt/files_readmemd</website>
+    <bugs>https://github.com/mamatt/files_readmemd/issues</bugs>
+    <screenshot>https://raw.githubusercontent.com/mamatt/files_readmemd/master/screenshot.png</screenshot>
+    <dependencies>	    
+        <nextcloud min-version="28" max-version="34"/>
+    </dependencies>
+    <settings>   
+        <admin>OCA\ReadmeMD\Settings\Admin\Engine</admin>
+        <admin>OCA\ReadmeMD\Settings\Admin\Filelist</admin>
+        <admin-section>OCA\ReadmeMD\Settings\Admin\Section</admin-section>
+    </settings>
+</info>
