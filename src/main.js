@@ -1,0 +1,82 @@
+/**
+ * @author Matthieu Le Corre <matthieu.lecorre@univ-nantes.fr>
+ *
+ * @license AGPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ */
+import Vue from 'vue'
+import { registerFileListHeaders, Header } from '@nextcloud/files'
+import Readmemd from './view/Readmemd.vue'
+import logger from './logger.js'
+
+const ReadmemdView = Vue.extend(Readmemd)
+
+__webpack_nonce__ = btoa(OC.requestToken) 			 		 // eslint-disable-line
+__webpack_public_path__ = OC.linkTo('files_readmemd', 'js/') // eslint-disable-line
+
+document.addEventListener('DOMContentLoaded', () => {
+
+	logger.info('initializing ...')
+
+	let HeaderView
+	let FooterView
+
+	// create Header object
+	const ReadmeMDHeader = new Header({
+		id: 'readmemd',
+		order: 100,
+
+		enabled(folder, view) {
+			return view.id === 'files' || view.id === 'files.public' || view.id === 'favorites'
+		},
+
+		render(el, folder, view) {
+
+			HeaderView = new ReadmemdView({
+				data: {
+					name: 'readmemd-header',
+					zone: 'headermd',
+					fileTableView: view,
+					path: folder.path,
+				},
+			}).$mount(el)
+
+			let footerElement = document.querySelector('.footermd')
+
+			if (!footerElement) {
+				footerElement = document.createElement('div')
+				el.parentElement?.append(footerElement)
+			}
+
+			FooterView = new ReadmemdView({
+				data: {
+					name: 'readmemd-footer',
+					zone: 'footermd',
+					fileTableView: view,
+					path: folder.path,
+				},
+			}).$mount(footerElement)
+		},
+
+		updated(folder) {
+			HeaderView.$data.path = folder.path
+			FooterView.$data.path = folder.path
+		},
+	})
+
+	// last step, register the header to filelist
+	registerFileListHeaders(ReadmeMDHeader)
+})
